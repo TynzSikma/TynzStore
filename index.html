@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigitalStore - Jual Produk Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 40px;
+        }
+        
+        .product-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .product-description {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #4facfe;
+            margin-bottom: 20px;
+        }
+        
+        .buy-button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .buy-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        .whatsapp-info {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 20px 40px;
+            border-radius: 5px;
+        }
+        
+        .whatsapp-info h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        .whatsapp-info p {
+            color: #388e3c;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+        
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+        
+        @keyframes slideIn {
+            from {transform: translateY(-50px); opacity: 0;}
+            to {transform: translateY(0); opacity: 1;}
+        }
+        
+        @media (max-width: 768px) {
+            .products {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .whatsapp-info {
+                margin: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TynzStore</h1>
+            <p>ALL PRODUK BY TYNZ</p>
+        </header>
+        
+        <div class="whatsapp-info">
+            <h3>📱 Cara Pembelian</h3>
+            <p>SKIBIDI DOP DOP DOP YES YES.</p>
+        </div>
+        
+        <section class="products">
+            <!-- Produk 1 -->
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="product-info">
+                    <h2 class="product-title">Ebook Panduan Web Development</h2>
+                    <p class="product-description">Panduan lengkap membangun website modern dengan HTML, CSS, dan JavaScript untuk pemula hingga mahir.</p>
+                    <div class="product-price">Rp 150.000</div>
+                    <button class="buy-button" onclick="redirectToWhatsApp('ebook')">Beli Sekarang</button>
+                </div>
+            </div>
+            
+            <!-- Produk 2 -->
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="product-info">
+                    <h2 class="product-title">Template PowerPoint Premium</h2>
+                    <p class="product-description">Koleksi 50 template PowerPoint profesional untuk presentasi bisnis, pendidikan, dan marketing.</p>
+                    <div class="product-price">Rp 75.000</div>
+                    <button class="buy-button" onclick="redirectToWhatsApp('template')">Beli Sekarang</button>
+                </div>
+            </div>
+            
+            <!-- Produk 3 -->
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="product-info">
+                    <h2 class="product-title">Paket Icon Design</h2>
+                    <p class="product-description">1000+ icon vektor dalam berbagai kategori untuk kebutuhan desain UI/UX dan grafis.</p>
+                    <div class="product-price">Rp 200.000</div>
+                    <button class="buy-button" onclick="redirectToWhatsApp('icon')">Beli Sekarang</button>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>&copy; 2023 DigitalStore. All rights reserved.</p>
+            <p>WhatsApp: <a href="https://wa.me/6283141141009" style="color: #4facfe;">0812-3456-7890</a> | Email: support@digitalstore.com</p>
+        </footer>
+    </div>
+
+    <script>
+        // Ganti dengan nomor WhatsApp Anda (format internasional tanpa +)
+        const whatsappNumber = "6283141141009";
+        
+        function redirectToWhatsApp(product) {
+            // Data produk
+            const productInfo = {
+                'ebook': {
+                    name: 'Ebook Panduan Web Development',
+                    price: 'Rp 150.000'
+                },
+                'template': {
+                    name: 'Template PowerPoint Premium',
+                    price: 'Rp 75.000'
+                },
+                'icon': {
+                    name: 'Paket Icon Design',
+                    price: 'Rp 200.000'
+                }
+            };
+            
+            // Buat pesan WhatsApp
+            const message = `Halo DigitalStore, saya ingin membeli produk digital:\n\n` +
+                           `*Nama Produk:* ${productInfo[product].name}\n` +
+                           `*Harga:* ${productInfo[product].price}\n\n` +
+                           `Mohon informasikan cara pembayaran dan proses pengirimannya. Terima kasih.`;
+            
+            // Encode pesan untuk URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Buat URL WhatsApp
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            // Arahkan ke WhatsApp
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+</body>
+</html>
